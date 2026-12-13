@@ -111,6 +111,9 @@ ja:
         email: メールアドレス
         name: 名前
         discord_name: Discord名
+        password: パスワード
+        password_confirmation: パスワード（確認）
+        reset_password_token: パスワード再設定用URL
       exhibitor/exhibitor_type:
         working_adult: 社会人
         student: 学生

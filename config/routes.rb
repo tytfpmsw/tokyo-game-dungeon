@@ -62,6 +62,7 @@ Rails.application.routes.draw do
     }
       scope module: 'exhibitor', as: 'exhibitor' do
         root to: 'events#index'
+        resource :password_change, only: [:edit, :update]
         resources :events, only: [:index, :show], param: :url_subdirectory do
           resources :exhibit_submissions
       end

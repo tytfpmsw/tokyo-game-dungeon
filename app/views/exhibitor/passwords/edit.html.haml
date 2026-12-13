@@ -1,19 +1,21 @@
-.breadcrumb
-  %li.breadcrumb-item
-    = link_to "出展者トップページ", exhibitor_root_path
-  %li.breadcrumb-item.active
-    パスワードの再設定
+= image_tag 'login_exhibitor.png', size: '300x300', alt: '東京ゲームダンジョン出展者ログインページ'
 
-.container.p-5
-  .row
-    .col-md-12
-      %h5 パスワードの再設定
-      = form_tag exhibitor_password_path, method: :patch do
-        .form-group
-          = label_tag :password, '新しいパスワード'
-          = password_field_tag :password, nil, class: 'form-control'
-        .form-group
-          = label_tag :password_confirmation, '新しいパスワード（確認）'
-          = password_field_tag :password_confirmation, nil, class: 'form-control'
-        .form-group
-          = submit_tag '更新', class: 'btn btn-primary'
+%h5.mb-4 新しいパスワードの設定
+
+= form_for resource, as: resource_name, url: password_path(resource_name), html: { method: :put } do |f|
+  = render "exhibitor/passwords/error_messages", resource: resource
+  = f.hidden_field :reset_password_token
+  .row.justify-content-center
+    .field.col-md-6.mb-4
+      = f.label :password, "新しいパスワード", class: "form-label"
+      - if @minimum_password_length
+        %small （#{@minimum_password_length}文字以上）
+      = f.password_field :password, autofocus: true, autocomplete: "new-password", class: "form-control"
+  .row.justify-content-center
+    .field.col-md-6.mb-4
+      = f.label :password_confirmation, "新しいパスワード（確認）", class: "form-label"
+      = f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control"
+  .actions.mb-4
+    = f.submit "パスワードを変更", class: "btn btn-primary"
+
+= link_to "ログイン画面に戻る", new_session_path(resource_name)

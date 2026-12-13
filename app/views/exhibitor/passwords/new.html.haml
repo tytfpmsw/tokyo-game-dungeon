@@ -1,0 +1,18 @@
+= image_tag 'login_exhibitor.png', size: '300x300', alt: '東京ゲームダンジョン出展者ログインページ'
+
+%h5.mb-3 パスワードのリセット
+%p.mb-4
+  登録済みのメールアドレスを入力してください。
+  %br
+  パスワード再設定用のURLをお送りします。
+
+= form_for resource, as: resource_name, url: password_path(resource_name), html: { method: :post } do |f|
+  = render "exhibitor/passwords/error_messages", resource: resource
+  .row.justify-content-center
+    .field.col-md-6.mb-4
+      = f.label :email, "メールアドレス", class: "form-label"
+      = f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control"
+  .actions.mb-4
+    = f.submit "リセットメールを送信", class: "btn btn-primary"
+
+= link_to "ログイン画面に戻る", new_session_path(resource_name)
