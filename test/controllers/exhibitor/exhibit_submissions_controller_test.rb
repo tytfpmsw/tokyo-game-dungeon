@@ -53,7 +53,7 @@ class Exhibitor::ExhibitSubmissionsControllerTest < Exhibitor::IntegrationTest
     assert exhibit_submission.status == 'submitted'
 
     mail = InquiryMailer.deliveries.last
-    assert_equal '【東京ゲームダンジョン】出展情報が提出されました', mail.subject
+    assert_equal '【東京ゲームダンジョン２】出展情報が提出されました', mail.subject
   end
 
   test "should put update" do
@@ -79,7 +79,7 @@ class Exhibitor::ExhibitSubmissionsControllerTest < Exhibitor::IntegrationTest
     assert exhibit_submission.status == 'submitted'
 
     mail = InquiryMailer.deliveries.last
-    assert_equal '【東京ゲームダンジョン】出展情報が提出されました', mail.subject
+    assert_equal '【東京ゲームダンジョン２】出展情報が提出されました', mail.subject
   end
 
   test "should not create when exhibit submission already exists" do

@@ -14,7 +14,7 @@ class ExhibitorMailerTest < ActionMailer::TestCase
     assert_equal ["system@gamedungeon.jp"], mail.from
     assert_equal ["exhibitor@example.com"], mail.to
     assert_equal ["test@example.com"], mail.bcc
-    assert_equal "【東京ゲームダンジョン】ログイン用パスワードのお知らせ", mail.subject
+    assert_equal "【東京ゲームダンジョン２】ログイン用パスワードのお知らせ", mail.subject
     assert_match "東京ゲームダンジョン２への出展登録が完了しました。", mail.body.to_s
     assert_match "初期パスワード： password123", mail.body.to_s
     assert_match "https://", mail.body.to_s
@@ -32,7 +32,7 @@ class ExhibitorMailerTest < ActionMailer::TestCase
     assert_equal ["system@gamedungeon.jp"], mail.from
     assert_equal ["exhibitor@example.com"], mail.to
     assert_equal ["test@example.com"], mail.bcc
-    assert_equal "【東京ゲームダンジョン】イベント出展登録完了のお知らせ", mail.subject
+    assert_equal "【東京ゲームダンジョン２】イベント出展登録完了のお知らせ", mail.subject
     assert_match "東京ゲームダンジョン２への出展登録が完了しました。", mail.body.to_s
     assert_match "パスワードは前回まで使用していたものを引き続き使用できます。", mail.body.to_s
     assert_match "https://", mail.body.to_s
@@ -50,8 +50,8 @@ class ExhibitorMailerTest < ActionMailer::TestCase
     assert_equal ["system@gamedungeon.jp"], mail.from
     assert_equal ["exhibitor@example.com"], mail.to
     assert_equal ["test@example.com"], mail.bcc
-    assert_equal "【東京ゲームダンジョン】パスワード再発行のお知らせ", mail.subject
-    assert_match "東京ゲームダンジョン出展者ページログイン用のパスワードを再設定しました。", mail.body.to_s
+    assert_equal "【ゲームダンジョン】パスワード再発行のお知らせ", mail.subject
+    assert_match "ゲームダンジョン出展者ページログイン用のパスワードを再設定しました。", mail.body.to_s
     assert_match "パスワード： password123", mail.body.to_s
   end
 end

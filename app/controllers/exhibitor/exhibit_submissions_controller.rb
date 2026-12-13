@@ -48,7 +48,7 @@ class Exhibitor::ExhibitSubmissionsController < Exhibitor::ApplicationController
       redirect_to exhibitor_event_path(@event), alert: '現在審査中です。審査が終了するまでお待ちください。'
     end
 
-    if @exhibit_submission.update(
+    attributes = {
       circle_name: exhibit_submission_params[:circle_name],
       title: exhibit_submission_params[:title],
       genre: exhibit_submission_params[:genre],
@@ -58,7 +58,6 @@ class Exhibitor::ExhibitSubmissionsController < Exhibitor::ApplicationController
       steam_app_id: exhibit_submission_params[:steam_app_id],
       is_vr: exhibit_submission_params[:is_vr],
       movie_url: exhibit_submission_params[:movie_url],
-      image: exhibit_submission_params[:image],
       original_work: exhibit_submission_params[:original_work],
       memo: exhibit_submission_params[:memo],
       delivery_usage_scale: exhibit_submission_params[:delivery_usage_scale],
@@ -66,7 +65,11 @@ class Exhibitor::ExhibitSubmissionsController < Exhibitor::ApplicationController
       game_engine: exhibit_submission_params[:game_engine],
       exhibition_level: exhibit_submission_params[:exhibition_level],
       status: ExhibitSubmission.statuses[:submitted]
-    )
+    }
+    # 画像が送信されていない場合は既存の画像を保持する(nilを渡すと既存画像が削除されるため)
+    attributes[:image] = exhibit_submission_params[:image] if exhibit_submission_params[:image].present?
+
+    if @exhibit_submission.update(attributes)
       redirect_to exhibitor_root_path, notice: '提出情報を更新しました。'
       InquiryMailer.exhibit_submission_email(current_exhibitor, @exhibit_information, @event.name).deliver_now
     else

@@ -17,8 +17,8 @@ class ExhibitorTest < ActiveSupport::TestCase
 
     mail = ExhibitorMailer.deliveries.last
     assert_equal @exhibitor.email, mail.to[0]
-    assert_equal "【東京ゲームダンジョン】パスワード再発行のお知らせ", mail.subject
-    assert_match "東京ゲームダンジョン出展者ページログイン用のパスワードを再設定しました。", mail.body.to_s
+    assert_equal "【ゲームダンジョン】パスワード再発行のお知らせ", mail.subject
+    assert_match "ゲームダンジョン出展者ページログイン用のパスワードを再設定しました。", mail.body.to_s
   end
 
   test "should not send email when regenerate password with argument false" do

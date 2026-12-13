@@ -34,7 +34,7 @@ class Admin::ExhibitorsControllerTest < Admin::IntegrationTest
     assert_equal(@exhibit_information_count + 1, ExhibitInformation.count)
 
     mail = ExhibitorMailer.deliveries.last
-    assert_equal '【東京ゲームダンジョン】ログイン用パスワードのお知らせ', mail.subject
+    assert_equal '【東京ゲームダンジョン２】ログイン用パスワードのお知らせ', mail.subject
     assert_equal 'unittest@example.com', mail.to[0]
   end
 
@@ -59,7 +59,7 @@ class Admin::ExhibitorsControllerTest < Admin::IntegrationTest
     assert_equal(@exhibit_information_count + 1, ExhibitInformation.count)
 
     mail = ExhibitorMailer.deliveries.last
-    assert_equal '【東京ゲームダンジョン】イベント出展登録完了のお知らせ', mail.subject
+    assert_equal '【東京ゲームダンジョン２】イベント出展登録完了のお知らせ', mail.subject
     assert_equal @exhibitor_exhibited_and_not_registered.email, mail.to[0]
   end
 
@@ -76,7 +76,7 @@ class Admin::ExhibitorsControllerTest < Admin::IntegrationTest
     assert_equal('student', Exhibitor.find(@exhibitor_exhibited_and_not_registered.id).exhibitor_type)
 
     mail = ExhibitorMailer.deliveries.last
-    assert_equal '【東京ゲームダンジョン】イベント出展登録完了のお知らせ', mail.subject
+    assert_equal '【東京ゲームダンジョン２】イベント出展登録完了のお知らせ', mail.subject
     assert_equal @exhibitor_exhibited_and_not_registered.email, mail.to[0]
   end
 
@@ -101,7 +101,7 @@ class Admin::ExhibitorsControllerTest < Admin::IntegrationTest
     assert_equal('student', Exhibitor.find(exhibitor.id).exhibitor_type)
 
     mail = ExhibitorMailer.deliveries.last
-    assert_equal '【東京ゲームダンジョン】イベント出展登録完了のお知らせ', mail.subject
+    assert_equal '【東京ゲームダンジョン２】イベント出展登録完了のお知らせ', mail.subject
     assert_equal exhibitor.email, mail.to[0]
   end
 
